@@ -20,11 +20,27 @@
 }
 
 /* Compteur de réservations (lu depuis BookingService) */
+.conference-link {
+  position: relative;
+}
+
 .badge {
-  margin-left: 12px;
-  padding: 9px 16px;
-  border-radius: 20px;
-  background: #e0f7f5;
-  color: #0f766e;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #dc2626;
+  color: white;
+  border-radius: 999px;
+  font-size: 12px;
   font-weight: bold;
 }
