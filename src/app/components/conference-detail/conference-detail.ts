@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { Conference } from '../../model/conference';
+import { Conference } from '../../models/conference';
 
 @Component({
   selector: 'app-conference-detail',

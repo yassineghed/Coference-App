@@ -1,0 +1,64 @@
+<section class="section-card" id="conference-list">
+  <div class="conf-header">
+    <div class="section-icon">📅</div>
+    <div>
+      <h2>Liste des conférences à venir</h2>
+      <p class="hint">Cliquez sur une conférence pour afficher ses détails.</p>
+    </div>
+  </div>
+
+  <!-- @if / @else : message si aucune conférence n'est enregistrée -->
+  @if (conferences().length === 0) {
+    <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
+  } @else {
+    <!-- Two-way data binding : la saisie met à jour searchTerm et la liste se filtre -->
+    <input
+      class="search"
+      type="text"
+      placeholder="Taper le titre de la conférence"
+      [(ngModel)]="searchTerm"
+    />
+
+    <div class="grid">
+      <!-- @for : une carte par conférence ; @empty si la recherche ne trouve rien -->
+      @for (conf of filteredConferences(); track conf.id) {
+        <article
+          class="conf-card"
+          [class.selected]="conf.id === selectedId()"
+          (click)="selectConference(conf)"
+        >
+          <!-- Pipe uppercase : affichage en majuscules sans modifier la donnée -->
+          <h3>{{ conf.title | uppercase }}</h3>
+
+          <!-- Pipe date : formatage de la date -->
+          <p><strong>Date :</strong> {{ conf.date | date: 'dd/MM/yyyy' }}</p>
+          <p><strong>Lieu :</strong> {{ conf.place }}</p>
+          <p><strong>Places restantes :</strong> {{ remainingPlaces(conf) }}</p>
+
+          <!-- ngClass : couleur du bouton selon les places restantes -->
+          <button
+            class="btn"
+            [ngClass]="{
+              'btn-available': remainingPlaces(conf) >= 10,
+              'btn-low': remainingPlaces(conf) > 0 && remainingPlaces(conf) < 10,
+              'btn-full': remainingPlaces(conf) === 0
+            }"
+            [disabled]="remainingPlaces(conf) === 0"
+            (click)="book(conf)"
+          >
+            S'inscrire
+          </button>
+        </article>
+      } @empty {
+        <p class="empty">Aucune conférence ne correspond à votre recherche.</p>
+      }
+    </div>
+  }
+
+  <!-- Prosit 2 : composant enfant imbriqué -->
+  <!-- [conference] = Input (parent -> enfant), (register) = Output (enfant -> parent) -->
+  <app-conference-details
+    [conference]="selectedConference()"
+    (register)="book($event)"
+  />
+</section>

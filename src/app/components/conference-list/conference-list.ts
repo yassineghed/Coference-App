@@ -1,7 +1,7 @@
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Conference } from '../../model/conference';
+import { Conference } from '../../models/conference';
 
 @Component({
   selector: 'app-conference-list',

@@ -1,9 +1,12 @@
-<app-header></app-header>
-<app-navbar></app-navbar>
-<app-profil></app-profil>
-<app-conference-list (conferenceSelected)="selectedConference = $event"></app-conference-list>
-<app-conference-detail [conference]="selectedConference"></app-conference-detail>
-<app-friends></app-friends>
-<app-notifications></app-notifications>
-<router-outlet></router-outlet>
-<app-footer></app-footer>
+<app-header />
+<app-navbar />
+
+<main class="container">
+  <app-profil />
+  <app-friends />
+  <app-notifications />
+  <app-conference-list />
+</main>
+
+<router-outlet />
+<app-footer />
