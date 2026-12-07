@@ -18,6 +18,15 @@
       >
         S'inscrire
       </button>
+
+      <p class="links">
+        <a class="link" [routerLink]="['/inscription', conf.id, conf.title]">
+          Ouvrir la page d'inscription
+        </a>
+        <a class="link link-blue" [routerLink]="['/conferences/inscription', conf.id, conf.title]">
+          Afficher l'inscription sous la liste
+        </a>
+      </p>
     } @else {
       <p class="empty">Aucune conférence sélectionnée. Cliquez sur une conférence de la liste.</p>
     }

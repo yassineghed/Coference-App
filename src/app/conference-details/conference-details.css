@@ -55,3 +55,28 @@ h2 {
   background: #c62828;
   cursor: not-allowed;
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.link {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #173b67;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.link-blue {
+  background: #2f6fb4;
+}
+
+.link:hover {
+  filter: brightness(0.92);
+}

@@ -1,0 +1,5 @@
+/* Les styles communs des cartes et des boutons sont définis dans styles.css. */
+.error {
+  color: #c62828;
+  font-weight: bold;
+}

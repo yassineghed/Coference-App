@@ -26,7 +26,15 @@ describe('BookingService', () => {
 
   it('book() should do nothing when the conference is full', () => {
     const fullConf = conferenceService.getById(3)!; // Web Conference : 50 / 50
-    bookingService.book(fullConf);
+    expect(bookingService.book(fullConf)).toBe(false);
     expect(bookingService.bookedCount()).toBe(0);
+  });
+
+  it('book() should not count the same conference twice', () => {
+    const conference = conferenceService.getById(1)!;
+    expect(bookingService.book(conference)).toBe(true);
+    expect(bookingService.book(conference)).toBe(false);
+    expect(bookingService.bookedCount()).toBe(1);
+    expect(conferenceService.getById(1)!.nbParticipants).toBe(conference.nbParticipants + 1);
   });
 });

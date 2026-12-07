@@ -1,0 +1,14 @@
+<section class="card">
+  <div class="icon">📝</div>
+  <div>
+    <h2>Inscription à la conférence</h2>
+    <p class="info">{{ title() }}</p>
+    <p>Conférence n° {{ id() }}</p>
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+    <button class="btn" type="button" (click)="confirm()">
+      Confirmer l'inscription
+    </button>
+  </div>
+</section>

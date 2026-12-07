@@ -19,6 +19,11 @@
   background: #eaf2fb;
 }
 
+.navbar a.active {
+  background: #173b67;
+  color: white;
+}
+
 /* Compteur de réservations (lu depuis BookingService) */
 .conference-link {
   position: relative;

@@ -21,13 +21,12 @@ export class BookingService {
   }
 
   // Réserver une place : +1 participant et la conférence est ajoutée aux réservations
-  book(conf: Conference): void {
-    if (conf.nbParticipants >= conf.maxParticipants) {
-      return; // conférence complète
+  book(conf: Conference): boolean {
+    if (conf.nbParticipants >= conf.maxParticipants || this.isBooked(conf.id)) {
+      return false; // conférence complète ou déjà réservée par cet utilisateur
     }
     this.conferenceService.addParticipant(conf.id);
-    if (!this.isBooked(conf.id)) {
-      this.bookedIds.update((ids) => [...ids, conf.id]);
-    }
+    this.bookedIds.update((ids) => [...ids, conf.id]);
+    return true;
   }
 }
